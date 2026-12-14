@@ -8,7 +8,6 @@ CFD_GRP="${APP}"
 CFD_FIC="${APP}.jar"
 CFD_CONF="application.properties"
 CFB_PATH="/var/local/commabuild"
-CFD_DB="postgresql"  # h2, postgresql, mysql or mariadb
 SAV_NB="6"
 SAV_GRP="backup"
 SAV_PATH="/var/backup/apps/${APP}"
@@ -95,7 +94,7 @@ then
 	done
 
 	FICCONF="${CFD_PATH}/jar/current/config/${CFD_CONF}"
-	FICARCH="$(find "${CFD_PATH}/jar/" -type f -name "commafeed*${CFD_DB}*.zip")"
+	FICARCH="$(find "${CFD_PATH}/jar/" -type f -name "commafeed*.zip")"
 	if [ -f "${FICARCH}" ]
 	then
 		mkdir -p "${SAV_REP}"
@@ -123,9 +122,9 @@ else
 fi
 
 # Construction
-"${MVN_CMD}" clean package -P${CFD_DB} "${MAVEN_EXTRA_OPTS}" ${MAVEN_EXTRA_EXTRA}
+"${MVN_CMD}" clean package "${MAVEN_EXTRA_OPTS}" ${MAVEN_EXTRA_EXTRA}
 
-FIC_ZIP="$(find "${CFB_PATH}/src/${APP}/${APP}-server/target/" -type f -name "commafeed*${CFD_DB}*.zip")"
+FIC_ZIP="$(find "${CFB_PATH}/src/${APP}/${APP}-server/target/" -type f -name "commafeed*.zip")"
 
 ${SVC_STOP}
 

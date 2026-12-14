@@ -27,7 +27,6 @@ You __must__ modify these variables to adapt the script to your system :
 `CFD_PATH` = the Commafeed instance directory. The script will put the generated zip file and unzip it into a `jar` subdirectory.<br>
 `CFD_GROUP` = the group of the system account which runs the Commafeed instance. The build system account should be a member of this group.<br>
 `CFB_PATH` = the Commafeed building directory. The script will pull the Commafeed repo into a `src` subdirectory.<br>
-`CFD_DB` = the database type (can be one of h2, postgresql, mysql or mariadb).<br>
 `SAV_GRP` = the group of the system account which makes backups on your machine (you have one, don't you ?). The build system account should be a member of this group.<br>
 `SAV_PATH` = the Commafeed backup directory. The script will put the generated backup file into a `${SAV_REP}` subdirectory.<br>
 `SAV_NB` = the number of saves to keep.<br>
